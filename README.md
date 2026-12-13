@@ -33,3 +33,5 @@ rung checks R0 and above need it.
 
 Details: [DISCIPLINE.md](DISCIPLINE.md) · [STARTER.md](STARTER.md) ·
 [INSTALL-MEASUREMENTS.md](INSTALL-MEASUREMENTS.md) · [NOTICE](NOTICE)
+
+Smoke test: the discipline loop works on a fresh clone.
