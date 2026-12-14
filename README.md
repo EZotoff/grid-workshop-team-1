@@ -1,34 +1,44 @@
-# Grid workshop — team 1
+# Grid ensembles starter
 
-Public repo for team 1 of the Agentic AI power-grid workshop (15 December 2026).
-Your coding agent and your teammates collaborate here, through git only:
-work on branches, open pull requests, let CI and the guard keep `main` honest.
+## 0. Before you arrive
 
-## Quickstart
+Bring a laptop with git and uv installed (`curl -LsSf https://astral.sh/uv/install.sh | sh`), and your own coding agent — Claude Code, Codex, OpenCode or similar — with a working account, already able to answer one prompt. Every participant brings their own agent; you will split the rungs between them (see [COLLABORATION.md](COLLABORATION.md)).
+
+## 1. Preflight
+
+From this directory, run:
 
 ```sh
-git clone https://github.com/EZotoff/grid-workshop-team-1.git
-cd grid-workshop-team-1
-uv sync
-make preflight          # five do-nothing steps on the bundled dev grid
+make preflight
 ```
 
-## Battery data
+It plays five do-nothing steps on the bundled development grid and prints one summary line.
 
-The evaluation battery (15 weekly scenarios) ships in this repo under
-`data/battery/` — already in your clone, nothing to download. Run
-`make preflight` first; rung checks R0 and above use the battery.
+## 1b. Post your results (once)
 
-## How to work here
+Ask your instructor for the collector URL and your team's token, then run once:
 
-1. Read [AGENTS.md](AGENTS.md) — the contract your coding agent follows.
-2. Start at [STARTER.md](STARTER.md) and [tasks/README.md](tasks/README.md):
-   one brief at a time, rung by rung, prediction before every run.
-3. Branch as `<actor>/<task-slug>` (for example `teamN/r2-arbiter`),
-   run `bash checks/check-discipline.sh` before pushing,
-   open a pull request into `main`, merge with a `(#N)` reference.
-4. Post every result to the workshop leaderboard with the
-   `COLLECTOR_URL` and token the instructor gives you in the room.
+```sh
+make setup COLLECTOR_URL=http://<host>:<port> COLLECTOR_TOKEN=<your-team-token> COLLECTOR_TEAM=team-N
+```
 
-Details: [DISCIPLINE.md](DISCIPLINE.md) · [STARTER.md](STARTER.md) ·
-[INSTALL-MEASUREMENTS.md](INSTALL-MEASUREMENTS.md) · [NOTICE](NOTICE)
+That writes a gitignored `.env`. From then on every rung run posts its
+result and trace automatically. `uv run python -m grid_ensemble.eval.run ... --no-post` opts out for one run.
+
+## 2. Laptop install
+
+`make preflight` needs the environment first. On a Linux laptop, install it with `uv`:
+
+```sh
+uv sync
+make preflight
+```
+
+The measured cold install took 20.43 s, used 344 MiB, and `make preflight` used
+223 MiB of peak memory on the build machine. Windows and macOS laptops are
+unverified.
+
+## 3. Task briefs
+
+Start at [tasks/README.md](tasks/README.md) and split the briefs between your
+team's agents, one brief per agent.
