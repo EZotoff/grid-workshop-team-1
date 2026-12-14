@@ -8,3 +8,4 @@ pytest-of-*/
 .tmp*/
 uv-*.lock
 build/
+.env
