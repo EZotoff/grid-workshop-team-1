@@ -1,44 +1,40 @@
-# Grid ensembles starter
+# Grid workshop — team N
+
+Public repo for team N of the Agentic AI power-grid workshop (15 December 2026).
+Your coding agent and your teammates collaborate here, through git only:
+work on branches, open pull requests, let CI and the guard keep `main` honest.
 
 ## 0. Before you arrive
 
 Bring a laptop with git and uv installed (`curl -LsSf https://astral.sh/uv/install.sh | sh`), and your own coding agent — Claude Code, Codex, OpenCode or similar — with a working account, already able to answer one prompt. Every participant brings their own agent; you will split the rungs between them (see [COLLABORATION.md](COLLABORATION.md)).
 
-## 1. Preflight
-
-From this directory, run:
+## 1. Set up
 
 ```sh
-make preflight
-```
-
-It plays five do-nothing steps on the bundled development grid and prints one summary line.
-
-## 1b. Post your results (once)
-
-Ask your instructor for the collector URL and your team's token, then run once:
-
-```sh
-make setup COLLECTOR_URL=http://<host>:<port> COLLECTOR_TOKEN=<your-team-token> COLLECTOR_TEAM=team-N
-```
-
-That writes a gitignored `.env`. From then on every rung run posts its
-result and trace automatically. `uv run python -m grid_ensemble.eval.run ... --no-post` opts out for one run.
-
-## 2. Laptop install
-
-`make preflight` needs the environment first. On a Linux laptop, install it with `uv`:
-
-```sh
+git clone https://github.com/EZotoff/grid-workshop-team-N.git
+cd grid-workshop-team-N
 uv sync
-make preflight
+make preflight          # five do-nothing steps on the bundled dev grid
 ```
 
-The measured cold install took 20.43 s, used 344 MiB, and `make preflight` used
-223 MiB of peak memory on the build machine. Windows and macOS laptops are
-unverified.
+The evaluation battery (15 weekly scenarios, ~95 MB) ships in this repo under
+`data/battery/chronics/` — nothing to download or unpack. `make preflight`
+uses the small grid bundled with grid2op; rung checks use the battery.
 
-## 3. Task briefs
+## 2. Work the rungs
 
-Start at [tasks/README.md](tasks/README.md) and split the briefs between your
-team's agents, one brief per agent.
+1. Read [AGENTS.md](AGENTS.md) — the contract your coding agent follows — and
+   [COLLABORATION.md](COLLABORATION.md) — how several agents share this repo.
+2. Start at [STARTER.md](STARTER.md) and [tasks/README.md](tasks/README.md):
+   one brief at a time, rung by rung, prediction before every run.
+3. Branch as `<participant>/<module-slug>` (for example `alice/r2-arbiter`),
+   run `bash checks/check-discipline.sh` before pushing, and open a pull
+   request into `main`; a teammate who did not write it merges once CI is
+   green.
+4. Run once with the values from the instructor; scored runs then post to the
+   leaderboard automatically:
+
+       make setup COLLECTOR_URL=http://<host>:<port> COLLECTOR_TOKEN=<your-team-token> COLLECTOR_TEAM=team-N
+
+Questions during the session go in as GitHub issues with your team name in
+the title.
